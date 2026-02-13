@@ -1,0 +1,180 @@
+#include <iostream>
+#include <algorithm>
+#include <cstdlib>
+
+using namespace std;
+
+// Функция для вывода массива
+void printArray(int arr[], int size, string message = "Массив: ") {
+    cout << message;
+    cout << "[ ";
+    for (int i = 0; i < size; i++) {
+        cout << arr[i];
+        if (i < size - 1) cout << ", ";
+    }
+    cout << " ]" << endl;
+}
+
+// Функция для инициализации массива
+void initializeArray(int arr[], int size) {
+    system("clear");
+    cout << "=========================================" << endl;
+    cout << "      ИНИЦИАЛИЗАЦИЯ МАССИВА" << endl;
+    cout << "=========================================" << endl << endl;
+    
+    for (int i = 0; i < size; i++) {
+        cout << "[ + ] Инициализация | ячейка " << i << ": ";
+        cin >> arr[i];
+    }
+    
+    system("clear");
+    cout << "Массив успешно инициализирован!" << endl << endl;
+}
+
+int main() {
+    const int SIZE = 7;
+    int arr[SIZE];
+    
+    // Первоначальная инициализация массива
+    initializeArray(arr, SIZE);
+    
+    int choice;
+    bool exitProgram = false;
+    
+    while (!exitProgram) {
+        // Вывод текущего массива
+        printArray(arr, SIZE, "[ + ] Текущий массив: ");
+        cout << endl;
+        
+        // Вывод меню
+        cout << "[ + ] Настройки массива:" << endl << endl;
+        cout << "[ 1 ] Сортировка по возрастанию" << endl;
+        cout << "[ 2 ] Сортировка по убыванию" << endl;
+        cout << "[ 3 ] Перемножить массив" << endl;
+        cout << "[ 4 ] Сложить массив" << endl;
+        cout << "[ 5 ] Разделить массив" << endl;
+        cout << "[ 6 ] Обнулить массив" << endl;
+        cout << endl;
+        cout << "[ 9 ] Задать новые значения массиву" << endl;
+        cout << "[ 0 ] Выход из программы" << endl;
+        cout << endl;
+        cout << "[ + ] Ввод: ";
+        cin >> choice;
+        
+        system("clear");
+        
+        switch (choice) {
+            case 1: {
+                // Сортировка по возрастанию
+                int sortedArr[SIZE];
+                copy(arr, arr + SIZE, sortedArr);
+                sort(sortedArr, sortedArr + SIZE);
+                
+                cout << "[ + ] Результат сортировки по возрастанию:" << endl;
+                printArray(sortedArr, SIZE);
+                cout << endl;
+                break;
+            }
+            
+            case 2: {
+                // Сортировка по убыванию
+                int sortedArr[SIZE];
+                copy(arr, arr + SIZE, sortedArr);
+                sort(sortedArr, sortedArr + SIZE, greater<int>());
+                
+                cout << "[ + ] Результат сортировки по убыванию:" << endl;
+                printArray(sortedArr, SIZE);
+                cout << endl;
+                break;
+            }
+            
+            case 3: {
+                // Перемножение массива
+                int multiplier;
+                cout << "[ + ] Введите число для умножения: ";
+                cin >> multiplier;
+                
+                int resultArr[SIZE];
+                for (int i = 0; i < SIZE; i++) {
+                    resultArr[i] = arr[i] * multiplier;
+                }
+                
+                cout << "[ + ] Результат умножения каждого элемента на " << multiplier << ":" << endl;
+                printArray(resultArr, SIZE);
+                cout << endl;
+                break;
+            }
+            
+            case 4: {
+                // Сложение массива
+                int adder;
+                cout << "[ + ] Введите число для сложения: ";
+                cin >> adder;
+                
+                int resultArr[SIZE];
+                for (int i = 0; i < SIZE; i++) {
+                    resultArr[i] = arr[i] + adder;
+                }
+                
+                cout << "[ + ] Результат сложения каждого элемента с " << adder << ":" << endl;
+                printArray(resultArr, SIZE);
+                cout << endl;
+                break;
+            }
+            
+            case 5: {
+                // Деление массива
+                int divider;
+                cout << "[ + ] Введите число для деления: ";
+                cin >> divider;
+                
+                if (divider == 0) {
+                    cout << "[ ! ] Ошибка: Деление на ноль невозможно!" << endl << endl;
+                    break;
+                }
+                
+                float resultArr[SIZE];
+                cout << "[ + ] Результат деления каждого элемента на " << divider << ":" << endl;
+                cout << "[ ";
+                for (int i = 0; i < SIZE; i++) {
+                    resultArr[i] = (float)arr[i] / divider;
+                    cout << resultArr[i];
+                    if (i < SIZE - 1) cout << ", ";
+                }
+                cout << " ]" << endl << endl;
+                break;
+            }
+            
+            case 6: {
+                // Обнуление массива
+                for (int i = 0; i < SIZE; i++) {
+                    arr[i] = 0;
+                }
+                cout << "[ + ] Массив обнулен!" << endl << endl;
+                printArray(arr, SIZE);
+                cout << endl;
+                break;
+            }
+            
+            case 9: {
+                // Задание новых значений массиву
+                initializeArray(arr, SIZE);
+                break;
+            }
+            
+            case 0: {
+                // Выход из программы
+                exitProgram = true;
+                cout << "[ + ] Программа завершена. До свидания!" << endl << endl;
+                break;
+            }
+            
+            default: {
+                cout << "[ ! ] Ошибка: Неверный пункт меню. Попробуйте снова." << endl << endl;
+                break;
+            }
+        }
+    }
+    
+    return 0;
+}
